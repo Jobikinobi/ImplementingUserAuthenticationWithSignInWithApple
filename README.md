@@ -30,8 +30,6 @@ func setupProviderLoginView() {
 }
 ```
  
- [View in Source](x-source-tag://add_appleid_button)
- 
  - Important: When adding the Sign in with Apple button to your storyboard, you must also set the control's class value to `ASAuthorizationAppleIDButton` in Xcode's Identity Inspector.
  
  ## Request Authorization with Apple ID
@@ -52,8 +50,6 @@ func handleAuthorizationAppleIDButtonPress() {
 }
 ```
 
-[View in Source](x-source-tag://perform_appleid_request)
-
 - Important: The user must enable Two-Factor Authentication to use Sign in with Apple so that access to the account is secure.
  
  The authorization controller calls the [`ASAuthorizationControllerPresentationContextProviding.presentationAnchor(for:)`][7] function to get the window from the app where it presents the Sign in with Apple content to the user in a modal sheet.
@@ -63,8 +59,6 @@ func presentationAnchor(for controller: ASAuthorizationController) -> ASPresenta
     return self.view.window!
 }
 ```
- 
- [View in Source](x-source-tag://provide_presentation_anchor)
  
  If the user is signed in at the system-level with their Apple ID, the sheet appears describing the Sign in with Apple feature, followed by another sheet allowing the user to edit the information in their account. The user can edit their first and last name, choose another email address as their contact information, and hide their email address from the app. If the user chooses to hide their email address from the app, Apple generates a proxy email address to forward email to the user’s private email address. Lastly, the user enters the password for the Apple ID, then clicks Continue to create the account.
  
@@ -105,8 +99,6 @@ func authorizationController(controller: ASAuthorizationController, didCompleteW
 }
 ```
  
- [View in Source](x-source-tag://did_complete_authorization)
- 
  - Note: In your implementation, the `ASAuthorizationControllerDelegate.authorizationController(controller:didCompleteWithAuthorization:)` delegate function should create an account in your system using the data contained in the user identifier.
 
 If the authentication fails, the authorization controller invokes the [`ASAuthorizationControllerDelegate.authorizationController(controller:didCompleteWithError:)`][9] delegate function to handle the error.
@@ -116,8 +108,6 @@ func authorizationController(controller: ASAuthorizationController, didCompleteW
     // Handle error.
 }
 ```
-
-[View in Source](x-source-tag://did_complete_error)
 
 Once the system authenticates the user, the app displays the `ResultViewController` which shows the user information requested from the framework, including the user-provided full name and email address. The view controller also displays a Sign Out button and stores the user data in the keychain. When the user taps the Sign Out button, the app deletes the user information from the view controller and the keychain, and presents the `LoginViewController` to the user.
 
@@ -138,8 +128,6 @@ func performExistingAccountSetupFlows() {
     authorizationController.performRequests()
 }
 ```
-
-[View in Source](x-source-tag://perform_appleid_password_request)
 
 The `authorizationController(controller:didCompleteWithAuthorization:)` delegate function checks whether the credential is an Apple ID ([`ASAuthorizationAppleIDCredential`][10]) or a password credential ([`ASPasswordCredential`][11]). If the credential is a password credential, the system displays an alert allowing the user to authenticate with the existing account.
 
@@ -169,17 +157,15 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 }
 ```
 
-[View in Source](x-source-tag://did_finish_launching)
-
 [1]:https://developer.apple.com/documentation/authenticationservices
 [2]:https://developer.apple.com/documentation/signinwithapplejs/incorporating_sign_in_with_apple_into_other_platforms
 [3]:https://help.apple.com/xcode/mac/current/#/deve21d0239c
 [4]:https://help.apple.com/xcode/mac/current/#/devaf282080a
 [5]:https://help.apple.com/xcode/mac/current/#/dev23aab79b4
 [6]:https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidbutton
-[7]:https://developer.apple.com/documentation/authenticationservices/asauthorizationcontrollerpresentationcontextproviding/3237228-presentationanchor
-[8]:https://developer.apple.com/documentation/authenticationservices/asauthorizationcontrollerdelegate/3153050-authorizationcontroller
-[9]:https://developer.apple.com/documentation/authenticationservices/asauthorizationcontrollerdelegate/3153051-authorizationcontroller
+[7]:https://developer.apple.com/documentation/authenticationservices/asauthorizationcontrollerpresentationcontextproviding/presentationanchor(for:)
+[8]:https://developer.apple.com/documentation/authenticationservices/asauthorizationcontrollerdelegate/authorizationcontroller(controller:didcompletewithauthorization:)
+[9]:https://developer.apple.com/documentation/authenticationservices/asauthorizationcontrollerdelegate/authorizationcontroller(controller:didcompletewitherror:)
 [10]:https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidcredential
 [11]:https://developer.apple.com/documentation/authenticationservices/aspasswordcredential
-[12]:https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidprovider/3175423-getcredentialstate
+[12]:https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidprovider/getcredentialstate(foruserid:completion:)
