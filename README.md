@@ -29,6 +29,8 @@ func setupProviderLoginView() {
     self.loginProviderStackView.addArrangedSubview(authorizationButton)
 }
 ```
+
+For more information about which Sign in with Apple buttons are available on different Apple platforms, see [Displaying Sign in with Apple buttons in your app][13].
  
  - Important: When adding the Sign in with Apple button to your storyboard, you must also set the control's class value to `ASAuthorizationAppleIDButton` in Xcode's Identity Inspector.
  
@@ -158,7 +160,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 ```
 
 [1]:https://developer.apple.com/documentation/authenticationservices
-[2]:https://developer.apple.com/documentation/signinwithapplejs/incorporating_sign_in_with_apple_into_other_platforms
+[2]:https://developer.apple.com/documentation/signinwithapple/incorporating-sign-in-with-apple-into-other-platforms
 [3]:https://help.apple.com/xcode/mac/current/#/deve21d0239c
 [4]:https://help.apple.com/xcode/mac/current/#/devaf282080a
 [5]:https://help.apple.com/xcode/mac/current/#/dev23aab79b4
@@ -169,3 +171,4 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 [10]:https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidcredential
 [11]:https://developer.apple.com/documentation/authenticationservices/aspasswordcredential
 [12]:https://developer.apple.com/documentation/authenticationservices/asauthorizationappleidprovider/getcredentialstate(foruserid:completion:)
+[13]:https://developer.apple.com/documentation/signinwithapple/displaying-sign-in-with-apple-buttons-in-your-app
